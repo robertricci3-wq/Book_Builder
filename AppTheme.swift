@@ -4,6 +4,19 @@ import SwiftUI
 // Vibrant, friendly, and engaging colors optimized for iPad
 
 struct AppTheme {
+
+    // MARK: - Device Detection
+    static var isIPad: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad
+    }
+
+    static var screenWidth: CGFloat {
+        UIScreen.main.bounds.width
+    }
+
+    static var screenHeight: CGFloat {
+        UIScreen.main.bounds.height
+    }
     
     // MARK: - Color Palette
     struct Colors {
@@ -54,24 +67,66 @@ struct AppTheme {
     
     // MARK: - Typography
     struct Typography {
-        static let largeTitle = Font.system(size: 42, weight: .bold, design: .rounded)
-        static let title = Font.system(size: 32, weight: .semibold, design: .rounded)
-        static let title2 = Font.system(size: 26, weight: .semibold, design: .rounded)
-        static let headline = Font.system(size: 22, weight: .medium, design: .rounded)
-        static let body = Font.system(size: 18, weight: .regular, design: .rounded)
-        static let storyText = Font.system(size: 24, weight: .regular, design: .serif)
-        static let caption = Font.system(size: 14, weight: .regular, design: .rounded)
-        static let badge = Font.system(size: 16, weight: .semibold, design: .rounded)
+        static var largeTitle: Font {
+            Font.system(size: isIPad ? 52 : 42, weight: .bold, design: .rounded)
+        }
+        static var title: Font {
+            Font.system(size: isIPad ? 38 : 32, weight: .semibold, design: .rounded)
+        }
+        static var title2: Font {
+            Font.system(size: isIPad ? 30 : 26, weight: .semibold, design: .rounded)
+        }
+        static var headline: Font {
+            Font.system(size: isIPad ? 24 : 22, weight: .medium, design: .rounded)
+        }
+        static var body: Font {
+            Font.system(size: isIPad ? 20 : 18, weight: .regular, design: .rounded)
+        }
+        static var storyText: Font {
+            Font.system(size: isIPad ? 28 : 24, weight: .regular, design: .serif)
+        }
+        static var caption: Font {
+            Font.system(size: isIPad ? 16 : 14, weight: .regular, design: .rounded)
+        }
+        static var badge: Font {
+            Font.system(size: isIPad ? 18 : 16, weight: .semibold, design: .rounded)
+        }
     }
     
     // MARK: - Spacing
     struct Spacing {
-        static let xs: CGFloat = 4
-        static let sm: CGFloat = 8
-        static let md: CGFloat = 16
-        static let lg: CGFloat = 24
-        static let xl: CGFloat = 32
-        static let xxl: CGFloat = 48
+        static var xs: CGFloat { isIPad ? 6 : 4 }
+        static var sm: CGFloat { isIPad ? 12 : 8 }
+        static var md: CGFloat { isIPad ? 20 : 16 }
+        static var lg: CGFloat { isIPad ? 32 : 24 }
+        static var xl: CGFloat { isIPad ? 48 : 32 }
+        static var xxl: CGFloat { isIPad ? 64 : 48 }
+    }
+
+    // MARK: - Grid Columns
+    static func gridColumns(min: Int, max: Int) -> Int {
+        if isIPad {
+            // iPad can fit more columns
+            return max
+        } else {
+            return min
+        }
+    }
+
+    static func adaptiveCardWidth(baseWidth: CGFloat) -> CGFloat {
+        if isIPad {
+            return baseWidth * 1.4
+        } else {
+            return baseWidth
+        }
+    }
+
+    static func adaptiveCardHeight(baseHeight: CGFloat) -> CGFloat {
+        if isIPad {
+            return baseHeight * 1.3
+        } else {
+            return baseHeight
+        }
     }
     
     // MARK: - Corner Radius

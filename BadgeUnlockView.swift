@@ -48,11 +48,12 @@ struct BadgeUnlockView: View {
                     RadialGradient(
                         colors: [badgeColor.opacity(0.6), badgeColor.opacity(0), Color.clear],
                         center: .center,
-                        startRadius: 50,
-                        endRadius: 300
+                        startRadius: AppTheme.isIPad ? 70 : 50,
+                        endRadius: AppTheme.isIPad ? 400 : 300
                     )
                 )
-                .frame(width: 600, height: 600)
+                .frame(width: AppTheme.isIPad ? 800 : 600,
+                       height: AppTheme.isIPad ? 800 : 600)
                 .opacity(glowOpacity)
             
             VStack(spacing: AppTheme.Spacing.xl) {
@@ -62,11 +63,12 @@ struct BadgeUnlockView: View {
                 ZStack {
                     // Outer ring
                     Circle()
-                        .stroke(badgeColor, lineWidth: 6)
-                        .frame(width: 200, height: 200)
+                        .stroke(badgeColor, lineWidth: AppTheme.isIPad ? 8 : 6)
+                        .frame(width: AppTheme.isIPad ? 260 : 200,
+                               height: AppTheme.isIPad ? 260 : 200)
                         .scaleEffect(showBadge ? 1 : 0.5)
                         .opacity(showBadge ? 1 : 0)
-                    
+
                     // Inner fill
                     Circle()
                         .fill(
@@ -76,13 +78,14 @@ struct BadgeUnlockView: View {
                                 endPoint: .bottomTrailing
                             )
                         )
-                        .frame(width: 180, height: 180)
+                        .frame(width: AppTheme.isIPad ? 240 : 180,
+                               height: AppTheme.isIPad ? 240 : 180)
                         .scaleEffect(showBadge ? 1 : 0.5)
                         .opacity(showBadge ? 1 : 0)
-                    
+
                     // Badge emoji
                     Text(badgeEmoji)
-                        .font(.system(size: 80))
+                        .font(.system(size: AppTheme.isIPad ? 100 : 80))
                         .scaleEffect(showBadge ? 1 : 0.3)
                         .opacity(showBadge ? 1 : 0)
                 }

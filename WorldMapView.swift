@@ -19,11 +19,9 @@ struct WorldMapView: View {
             
             // Worlds Grid
             ScrollView {
-                LazyVGrid(columns: [
-                    GridItem(.flexible(), spacing: AppTheme.Spacing.lg),
-                    GridItem(.flexible(), spacing: AppTheme.Spacing.lg),
-                    GridItem(.flexible(), spacing: AppTheme.Spacing.lg)
-                ], spacing: AppTheme.Spacing.xl) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: AppTheme.Spacing.lg),
+                                        count: AppTheme.gridColumns(min: 2, max: 4)),
+                         spacing: AppTheme.Spacing.xl) {
                     ForEach(Array(appState.availableWorlds.enumerated()), id: \.element.id) { index, world in
                         WorldCard(
                             world: world,
@@ -164,17 +162,19 @@ struct WorldCard: View {
                 ZStack {
                     Circle()
                         .fill(isUnlocked ? worldColor.opacity(0.2) : AppTheme.Colors.locked.opacity(0.2))
-                        .frame(width: 100, height: 100)
-                    
+                        .frame(width: AppTheme.isIPad ? 140 : 100,
+                               height: AppTheme.isIPad ? 140 : 100)
+
                     Text(world.emoji)
-                        .font(.system(size: 50))
+                        .font(.system(size: AppTheme.isIPad ? 70 : 50))
                         .grayscale(isUnlocked ? 0 : 1)
-                    
+
                     if !isUnlocked {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 24))
+                            .font(.system(size: AppTheme.isIPad ? 32 : 24))
                             .foregroundColor(AppTheme.Colors.locked)
-                            .offset(x: 30, y: 30)
+                            .offset(x: AppTheme.isIPad ? 42 : 30,
+                                   y: AppTheme.isIPad ? 42 : 30)
                     }
                 }
                 
@@ -189,10 +189,11 @@ struct WorldCard: View {
                         ForEach(0..<totalLessons, id: \.self) { index in
                             Circle()
                                 .fill(index < completedLessons ? worldColor : AppTheme.Colors.locked.opacity(0.3))
-                                .frame(width: 10, height: 10)
+                                .frame(width: AppTheme.isIPad ? 14 : 10,
+                                       height: AppTheme.isIPad ? 14 : 10)
                         }
                     }
-                    
+
                     Text("\(completedLessons)/\(totalLessons) stories")
                         .font(AppTheme.Typography.caption)
                         .foregroundColor(AppTheme.Colors.textSecondary)
@@ -202,7 +203,8 @@ struct WorldCard: View {
                         .foregroundColor(AppTheme.Colors.locked)
                 }
             }
-            .frame(width: 200, height: 240)
+            .frame(width: AppTheme.adaptiveCardWidth(200),
+                   height: AppTheme.adaptiveCardHeight(240))
             .padding(AppTheme.Spacing.md)
             .background(AppTheme.Colors.cardBackground)
             .cornerRadius(AppTheme.Radius.card)

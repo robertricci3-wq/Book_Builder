@@ -45,8 +45,8 @@ struct StoryCompletionView: View {
                     // Reflection Phase
                     VStack(spacing: AppTheme.Spacing.xl) {
                         Text("🌟")
-                            .font(.system(size: 60))
-                        
+                            .font(.system(size: AppTheme.isIPad ? 80 : 60))
+
                         Text("Story Complete!")
                             .font(AppTheme.Typography.largeTitle)
                             .foregroundColor(.white)
@@ -75,22 +75,22 @@ struct StoryCompletionView: View {
                     // Celebration Phase
                     VStack(spacing: AppTheme.Spacing.xl) {
                         Text("✨")
-                            .font(.system(size: 80))
+                            .font(.system(size: AppTheme.isIPad ? 100 : 80))
                             .scaleEffect(animateConfetti ? 1.2 : 1.0)
                             .animation(.spring(response: 0.5, dampingFraction: 0.5).repeatForever(autoreverses: true), value: animateConfetti)
-                        
+
                         Text(story.affirmation)
                             .font(AppTheme.Typography.title)
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
-                        
+
                         // Token earned
                         if let tree = lesson.tree {
                             HStack(spacing: AppTheme.Spacing.sm) {
                                 Text("You earned:")
                                     .foregroundColor(.white.opacity(0.8))
                                 Text(tree.token.emoji)
-                                    .font(.system(size: 30))
+                                    .font(.system(size: AppTheme.isIPad ? 40 : 30))
                                 Text(tree.label)
                                     .foregroundColor(.white)
                             }
@@ -163,7 +163,7 @@ struct AffirmationButton: View {
             Text(text)
                 .font(AppTheme.Typography.headline)
                 .foregroundColor(isSelected ? .white : .white.opacity(0.9))
-                .frame(maxWidth: 300)
+                .frame(maxWidth: AppTheme.isIPad ? 400 : 300)
                 .padding(.vertical, AppTheme.Spacing.md)
                 .background(
                     RoundedRectangle(cornerRadius: AppTheme.Radius.medium)
