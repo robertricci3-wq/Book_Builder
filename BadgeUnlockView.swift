@@ -150,8 +150,17 @@ struct BadgeUnlockView: View {
 }
 
 #Preview {
-    BadgeUnlockView(
-        badge: LessonConfig.badges[.age4to6]!.first!,
+    // Safely get a sample badge for preview, with a fallback
+    let sampleBadge = LessonConfig.badges[.age4to6]?.first ?? Badge(
+        id: "PREVIEW_BADGE",
+        label: "Preview Badge",
+        ageBand: .age4to6,
+        eligibleLessons: [],
+        bossStoryId: "PREVIEW"
+    )
+
+    return BadgeUnlockView(
+        badge: sampleBadge,
         onDismiss: {}
     )
 }

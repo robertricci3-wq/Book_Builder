@@ -242,6 +242,15 @@ struct StoryNavigationBar: View {
 }
 
 #Preview {
-    StoryPlayerView(lesson: LessonConfig.lessons.first!)
+    // Safely get a sample lesson for preview, with a fallback
+    let sampleLesson = LessonConfig.lessons.first ?? Lesson(
+        id: "PREVIEW",
+        title: "Preview Lesson",
+        ageBand: .age4to6,
+        treeId: "PREVIEW_TREE",
+        durations: [5, 10]
+    )
+
+    return StoryPlayerView(lesson: sampleLesson)
         .environmentObject(AppState())
 }

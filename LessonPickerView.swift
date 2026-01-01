@@ -206,8 +206,18 @@ struct LessonCard: View {
 }
 
 #Preview {
-    LessonPickerView(
-        world: LessonConfig.worlds[.age4to6]!.first!,
+    // Safely get a sample world for preview, with a fallback
+    let sampleWorld = LessonConfig.worlds[.age4to6]?.first ?? World(
+        id: "PREVIEW_WORLD",
+        label: "Preview World",
+        ageBand: .age4to6,
+        includedLessons: [],
+        requiredBadges: [],
+        requiredLessonCount: 0
+    )
+
+    return LessonPickerView(
+        world: sampleWorld,
         onBack: {}
     )
     .environmentObject(AppState())

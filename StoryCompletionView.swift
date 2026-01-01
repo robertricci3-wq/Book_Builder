@@ -200,10 +200,10 @@ struct ConfettiView: View {
     
     private func createConfetti(in size: CGSize) {
         let emojis = ["🌟", "⭐", "✨", "💫", "🎉", "🎊", "💛", "💚", "💜", "🧡"]
-        
+
         for i in 0..<30 {
             let piece = ConfettiPiece(
-                emoji: emojis.randomElement()!,
+                emoji: emojis.randomElement() ?? "⭐",
                 size: CGFloat.random(in: 20...40),
                 position: CGPoint(
                     x: CGFloat.random(in: 0...size.width),
@@ -234,9 +234,26 @@ struct ConfettiPiece: Identifiable {
 }
 
 #Preview {
-    StoryCompletionView(
-        lesson: LessonConfig.lessons.first!,
-        story: MockStories.age4to6["A1"]!,
+    // Safely get sample data for preview, with fallbacks
+    let sampleLesson = LessonConfig.lessons.first ?? Lesson(
+        id: "PREVIEW",
+        title: "Preview Lesson",
+        ageBand: .age4to6,
+        treeId: "PREVIEW_TREE",
+        durations: [5, 10]
+    )
+
+    let sampleStory = MockStories.age4to6["A1"] ?? StoryContent(
+        id: "PREVIEW",
+        lessonId: "PREVIEW",
+        paragraphs: ["This is a preview story."],
+        reflectionPrompt: "What did you learn?",
+        affirmation: "Great job!"
+    )
+
+    return StoryCompletionView(
+        lesson: sampleLesson,
+        story: sampleStory,
         onDone: {}
     )
     .environmentObject(AppState())
