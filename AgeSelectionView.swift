@@ -108,27 +108,28 @@ struct AgeBandCard: View {
             VStack(spacing: AppTheme.Spacing.lg) {
                 // Character emoji
                 Text(characterImage)
-                    .font(.system(size: 80))
+                    .font(.system(size: AppTheme.isIPad ? 100 : 80))
                     .scaleEffect(isSelected ? 1.1 : 1.0)
-                
+
                 // Age range
                 Text(ageBand.displayName)
                     .font(AppTheme.Typography.title)
                     .foregroundColor(AppTheme.Colors.textPrimary)
-                
+
                 // Theme
                 Text(ageBand.themeDescription)
                     .font(AppTheme.Typography.body)
                     .foregroundColor(AppTheme.Colors.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .frame(height: 50)
-                
+                    .frame(height: AppTheme.isIPad ? 60 : 50)
+
                 // Growth emoji
                 Text(ageBand.emoji)
-                    .font(.system(size: 30))
+                    .font(.system(size: AppTheme.isIPad ? 40 : 30))
             }
-            .frame(width: 280, height: 340)
+            .frame(width: AppTheme.adaptiveCardWidth(280),
+                   height: AppTheme.adaptiveCardHeight(340))
             .padding(AppTheme.Spacing.lg)
             .background(
                 RoundedRectangle(cornerRadius: AppTheme.Radius.card)

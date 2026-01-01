@@ -53,12 +53,12 @@ struct StoryPlayerView: View {
                             .font(AppTheme.Typography.storyText)
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
-                            .lineSpacing(8)
+                            .lineSpacing(AppTheme.isIPad ? 12 : 8)
                             .padding(.horizontal, AppTheme.Spacing.xxl)
                             .opacity(textOpacity)
                             .animation(.easeInOut(duration: 0.3), value: textOpacity)
                     }
-                    .frame(maxWidth: 800)
+                    .frame(maxWidth: AppTheme.isIPad ? 1000 : 800)
                     
                     Spacer()
                     
@@ -145,7 +145,7 @@ struct StoryTopBar: View {
             HStack {
                 Button(action: onClose) {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 28))
+                        .font(.system(size: AppTheme.isIPad ? 36 : 28))
                         .foregroundColor(.white.opacity(0.7))
                 }
                 

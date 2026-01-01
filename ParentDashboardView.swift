@@ -358,11 +358,9 @@ struct BadgeLibraryView: View {
                     .font(AppTheme.Typography.title2)
                     .foregroundColor(AppTheme.Colors.textPrimary)
                 
-                LazyVGrid(columns: [
-                    GridItem(.flexible()),
-                    GridItem(.flexible()),
-                    GridItem(.flexible())
-                ], spacing: AppTheme.Spacing.lg) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()),
+                                        count: AppTheme.gridColumns(min: 3, max: 5)),
+                         spacing: AppTheme.Spacing.lg) {
                     ForEach(appState.availableBadges) { badge in
                         BadgeCard(
                             badge: badge,
@@ -407,17 +405,19 @@ struct BadgeCard: View {
             ZStack {
                 Circle()
                     .fill(isEarned ? AppTheme.Colors.accent.opacity(0.2) : AppTheme.Colors.locked.opacity(0.1))
-                    .frame(width: 80, height: 80)
-                
+                    .frame(width: AppTheme.isIPad ? 100 : 80,
+                           height: AppTheme.isIPad ? 100 : 80)
+
                 Text(badgeEmoji)
-                    .font(.system(size: 40))
+                    .font(.system(size: AppTheme.isIPad ? 50 : 40))
                     .grayscale(isEarned ? 0 : 1)
                     .opacity(isEarned ? 1 : 0.5)
-                
+
                 if isEarned {
                     Circle()
                         .stroke(AppTheme.Colors.accent, lineWidth: 3)
-                        .frame(width: 85, height: 85)
+                        .frame(width: AppTheme.isIPad ? 105 : 85,
+                               height: AppTheme.isIPad ? 105 : 85)
                 }
             }
             

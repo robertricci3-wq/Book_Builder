@@ -42,10 +42,9 @@ struct LessonPickerView: View {
             
             // Lessons Grid
             ScrollView {
-                LazyVGrid(columns: [
-                    GridItem(.flexible(), spacing: AppTheme.Spacing.lg),
-                    GridItem(.flexible(), spacing: AppTheme.Spacing.lg)
-                ], spacing: AppTheme.Spacing.xl) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: AppTheme.Spacing.lg),
+                                        count: AppTheme.gridColumns(min: 2, max: 3)),
+                         spacing: AppTheme.Spacing.xl) {
                     ForEach(lessonsInWorld) { lesson in
                         LessonCard(
                             lesson: lesson,
@@ -108,7 +107,7 @@ struct AllLessonsView: View {
                                                 showStoryPlayer = true
                                             }
                                         )
-                                        .frame(width: 300)
+                                        .frame(width: AppTheme.adaptiveCardWidth(300))
                                     }
                                 }
                                 .padding(.horizontal, AppTheme.Spacing.lg)
@@ -156,16 +155,16 @@ struct LessonCard: View {
                     // Token emoji
                     if let tree = lesson.tree {
                         Text(tree.token.emoji)
-                            .font(.system(size: 24))
+                            .font(.system(size: AppTheme.isIPad ? 32 : 24))
                     }
-                    
+
                     Spacer()
-                    
+
                     // Completion badge
                     if isCompleted {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundColor(AppTheme.Colors.success)
-                            .font(.system(size: 24))
+                            .font(.system(size: AppTheme.isIPad ? 32 : 24))
                     }
                 }
                 
@@ -191,7 +190,7 @@ struct LessonCard: View {
                     }
                 }
             }
-            .frame(height: 140)
+            .frame(height: AppTheme.adaptiveCardHeight(140))
             .padding(AppTheme.Spacing.md)
             .background(AppTheme.Colors.cardBackground)
             .cornerRadius(AppTheme.Radius.card)

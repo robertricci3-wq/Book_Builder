@@ -1,99 +1,51 @@
 import SwiftUI
 
 // MARK: - Main Play View (After Age Selection)
-@available(iOS 17.0, *)
 struct MainPlayView: View {
     @EnvironmentObject var appState: AppState
     @State private var selectedWorld: World?
     @State private var showWorldMap = true
-    
-    @available(iOS 17.0, *)
+
     var body: some View {
-            ZStack {
-                // Background
-                AppTheme.Colors.background
-                    .ignoresSafeArea()
-                
-                VStack(spacing: 0) {
-                    // Top Navigation Bar
-                    TopNavigationBar(
-                        ageBand: appState.selectedAgeBand ?? .age4to6,
-                        onParentTap: {
-                            appState.showParentDashboard = true
-                        },
-                        onProfileTap: {
-                            appState.resetProgress()
+        ZStack {
+            // Background
+            AppTheme.Colors.background
+                .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                // Top Navigation Bar
+                TopNavigationBar(
+                    ageBand: appState.selectedAgeBand ?? .age4to6,
+                    onParentTap: {
+                        appState.showParentDashboard = true
+                    },
+                    onProfileTap: {
+                        appState.resetProgress()
+                    }
+                )
+
+                if showWorldMap {
+                    // World Map View
+                    WorldMapView(selectedWorld: $selectedWorld)
+                        .transition(.opacity)
+                } else if let world = selectedWorld {
+                    // Lesson Picker for selected world
+                    LessonPickerView(world: world, onBack: {
+                        withAnimation {
+                            showWorldMap = true
+                            selectedWorld = nil
                         }
-                    )
-                    
-                    if showWorldMap {
-                        // World Map View
-                        WorldMapView(selectedWorld: $selectedWorld)
-                            .transition(.opacity)
-                    } else if let world = selectedWorld {
-                        // Lesson Picker for selected world
-                        LessonPickerView(world: world, onBack: {
-                            withAnimation {
-                                showWorldMap = true
-                                selectedWorld = nil
-                            }
-                        })
-                        .transition(.move(edge: .trailing))
-                    }
+                    })
+                    .transition(.move(edge: .trailing))
                 }
             }
-            .onChange(of: selectedWorld) { _, newValue in
-                if newValue != nil {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                        showWorldMap = false
-                    }
+        }
+        .onChange(of: selectedWorld) { _, newValue in
+            if newValue != nil {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                    showWorldMap = false
                 }
             }
-    }; else {
-            // Fallback on earlier versions
-        };if #available(iOS 17.0, *) {
-            ZStack {
-                // Background
-                AppTheme.Colors.background
-                    .ignoresSafeArea()
-                
-                VStack(spacing: 0) {
-                    // Top Navigation Bar
-                    TopNavigationBar(
-                        ageBand: appState.selectedAgeBand ?? .age4to6,
-                        onParentTap: {
-                            appState.showParentDashboard = true
-                        },
-                        onProfileTap: {
-                            appState.resetProgress()
-                        }
-                    )
-                    
-                    if showWorldMap {
-                        // World Map View
-                        WorldMapView(selectedWorld: $selectedWorld)
-                            .transition(.opacity)
-                    } else if let world = selectedWorld {
-                        // Lesson Picker for selected world
-                        LessonPickerView(world: world, onBack: {
-                            withAnimation {
-                                showWorldMap = true
-                                selectedWorld = nil
-                            }
-                        })
-                        .transition(.move(edge: .trailing))
-                    }
-                }
-            }
-            .onChange(of: selectedWorld) { _, newValue in
-                if newValue != nil {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                        showWorldMap = false
-                    }
-                }
-            }
-        } else {
-            // Fallback on earlier versions
         }
     }
 }
